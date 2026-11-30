@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Lite-PDF-Reader"
+version = "0.1.0"
+description = "Talk to your papers. Chat with PDFs, with page-level citations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["pdf", "rag", "llm", "chat", "streamlit", "embeddings"]
+dependencies = [
+    "streamlit>=1.36",
+    "pypdf>=4.2",
+    "openai>=1.30",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+local = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+litepdf = "lite_pdf_reader.cli:main"
+lite-pdf-reader = "lite_pdf_reader.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lite_pdf_reader*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
